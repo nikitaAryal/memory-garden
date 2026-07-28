@@ -93,8 +93,14 @@ const getAllMemories = (req, res) => {
             });
         }
 
-        return res.status(200).json(results);
+const memories = results.map(memory => ({
+    ...memory,
+    image: memory.image
+        ? `${req.protocol}://${req.get("host")}/uploads/${memory.image}`
+        : null
+}));
 
+return res.status(200).json(memories);
     });
 
 };
@@ -124,8 +130,14 @@ const getMemoryById = (req, res) => {
             });
         }
 
-        return res.status(200).json(results[0]);
+const memory = {
+    ...results[0],
+    image: results[0].image
+        ? `${req.protocol}://${req.get("host")}/uploads/${results[0].image}`
+        : null
+};
 
+return res.status(200).json(memory);
     });
 
 };
