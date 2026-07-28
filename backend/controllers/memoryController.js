@@ -1,5 +1,8 @@
 const db = require("../config/db");
 
+const fs = require("fs");
+const path = require("path");
+
 const createMemory = (req, res) => {
 
     const {
@@ -13,6 +16,7 @@ const createMemory = (req, res) => {
     } = req.body;
 
     const user_id = req.user.id;
+    const image = req.file ? req.file.filename : null;
 
     // Validation
     if (!title || !description || !memory_date) {
@@ -28,12 +32,13 @@ const createMemory = (req, res) => {
         title,
         description,
         memory_date,
+        image,
         location,
         plant_type,
         x_position,
         y_position
     )
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
     `;
 
     db.query(
@@ -43,6 +48,7 @@ const createMemory = (req, res) => {
             title,
             description,
             memory_date,
+            image,
             location || null,
             plant_type || "flower",
             x_position || 0,
@@ -129,6 +135,8 @@ const updateMemory = (req, res) => {
     const user_id = req.user.id;
     const memory_id = req.params.id;
 
+    const newImage = req.file ? req.file.filename : null;
+
     const {
         title,
         description,
@@ -145,52 +153,91 @@ const updateMemory = (req, res) => {
         });
     }
 
-    const query = `
-    UPDATE memories
-    SET
-        title = ?,
-        description = ?,
-        memory_date = ?,
-        location = ?,
-        plant_type = ?,
-        x_position = ?,
-        y_position = ?
-    WHERE id = ? AND user_id = ?
+    const getMemoryQuery = `
+        SELECT image
+        FROM memories
+        WHERE id = ? AND user_id = ?
     `;
 
-    db.query(
-        query,
-        [
-            title,
-            description,
-            memory_date,
-            location,
-            plant_type,
-            x_position,
-            y_position,
-            memory_id,
-            user_id
-        ],
-        (err, result) => {
+    db.query(getMemoryQuery, [memory_id, user_id], (err, results) => {
 
-            if (err) {
-                return res.status(500).json({
-                    message: "Failed to update memory."
-                });
-            }
-
-            if (result.affectedRows === 0) {
-                return res.status(404).json({
-                    message: "Memory not found."
-                });
-            }
-
-            return res.status(200).json({
-                message: "Memory updated successfully."
+        if (err) {
+            return res.status(500).json({
+                message: "Failed to fetch existing memory."
             });
-
         }
-    );
+
+        if (results.length === 0) {
+            return res.status(404).json({
+                message: "Memory not found."
+            });
+        }
+
+        const existingImage = results[0].image;
+
+        const imageToSave = newImage || existingImage;
+
+        const updateQuery = `
+            UPDATE memories
+            SET
+                title = ?,
+                description = ?,
+                memory_date = ?,
+                location = ?,
+                image = ?,
+                plant_type = ?,
+                x_position = ?,
+                y_position = ?
+            WHERE id = ? AND user_id = ?
+        `;
+
+        db.query(
+            updateQuery,
+            [
+                title,
+                description,
+                memory_date,
+                location || null,
+                imageToSave,
+                plant_type || "flower",
+                x_position || 0,
+                y_position || 0,
+                memory_id,
+                user_id
+            ],
+            (err, result) => {
+
+                if (err) {
+                    return res.status(500).json({
+                        message: "Failed to update memory."
+                    });
+                }
+
+                if (newImage && existingImage) {
+
+                    const oldImagePath = path.join(
+                        __dirname,
+                        "..",
+                        "uploads",
+                        existingImage
+                    );
+
+                    fs.unlink(oldImagePath, (err) => {
+                        if (err) {
+                            console.log("Old image could not be deleted.");
+                        }
+                    });
+
+                }
+
+                return res.status(200).json({
+                    message: "Memory updated successfully."
+                });
+
+            }
+        );
+
+    });
 
 };
 

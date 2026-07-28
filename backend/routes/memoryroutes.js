@@ -2,6 +2,8 @@ const express = require("express");
 const router = express.Router();
 
 const authenticateToken = require("../middleware/authMiddleware");
+const upload = require("../middleware/upload");
+
 
 const {
     createMemory,
@@ -11,14 +13,24 @@ const {
     deleteMemory
 } = require("../controllers/memoryController");
 
-router.post("/", authenticateToken, createMemory);
+router.post(
+    "/",
+    authenticateToken,
+    upload.single("image"),
+    createMemory
+);
 
 router.get("/", authenticateToken, getAllMemories);
 
 router.get("/:id", authenticateToken, getMemoryById);
 
-router.get("/:id", authenticateToken, updateMemory);
+router.put(
+    "/:id",
+    authenticateToken,
+    upload.single("image"),
+    updateMemory
+);
 
-router.get("/:id", authenticateToken, deleteMemory);
+router.delete("/:id", authenticateToken, deleteMemory);
 
 module.exports = router;
