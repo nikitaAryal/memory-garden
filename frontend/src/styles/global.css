@@ -1,0 +1,54 @@
+@import "./variables.css";
+@import "./animations.css";
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family: "Georgia", serif;
+
+    background:#9BCF9B;
+
+    color:var(--text-dark);
+
+    overflow-x:hidden;
+
+}
+
+button{
+
+    cursor:pointer;
+
+}
+
+input{
+
+    outline:none;
+
+}
+
+.garden-toast{
+
+    border-radius:20px !important;
+
+    background:#fff8ef !important;
+
+    color:#355b3d !important;
+
+    font-family:Georgia, serif;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.15);
+
+    border:2px solid #d9e7d5;
+
+}
+
+.garden-progress{
+
+    background:#6da66f !important;
+
+}

@@ -1,0 +1,25 @@
+.background {
+    position: relative;
+
+    width: 100%;
+    min-height: 100vh;
+
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+    linear-gradient(
+        to bottom,
+        #f5d58f 0%,
+        #f8dfa2 17%,
+        #f4d9a0 27%,
+        #d8dc98 35%,
+        #afd184 48%,
+        #8bc875 70%,
+        #79bb68 100%
+    );
+}
+

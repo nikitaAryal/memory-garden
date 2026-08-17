@@ -1,0 +1,23 @@
+:root{
+
+    --sky-top:#D9F8E5;
+    --sky-middle:#B5EDC6;
+    --sky-bottom:#91D59B;
+
+    --grass-light:#6FBF73;
+    --grass-dark:#3F8E48;
+
+    --card:#FFF9F2;
+
+    --card-border:#E8DFC8;
+
+    --text:#3F3A36;
+
+    --primary:#6BAA75;
+
+    --primary-hover:#5B9965;
+
+    --shadow:
+        0 12px 40px rgba(0,0,0,.12);
+
+}

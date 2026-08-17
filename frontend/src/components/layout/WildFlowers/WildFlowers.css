@@ -1,0 +1,290 @@
+.wildflowers {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    /*
+     * Behind memory plants,
+     * but above the grass/background.
+     */
+    z-index: 3;
+}
+
+
+/* =========================================
+   FLOWER
+========================================= */
+
+.wildflower {
+
+    position: absolute;
+
+    width: 22px;
+    height: 38px;
+
+    transform:
+        translate(-50%, -100%)
+        scale(var(--scale))
+        rotate(var(--tilt));
+
+    transform-origin: bottom center;
+
+    opacity: 0.82;
+
+    animation:
+        flower-breeze 5s ease-in-out infinite;
+
+    animation-delay: var(--delay);
+}
+
+
+/* =========================================
+   STEM
+========================================= */
+
+.flower-stem {
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 0;
+
+    width: 2px;
+    height: 24px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #6d9d55,
+            #4f8549
+        );
+
+    transform:
+        translateX(-50%)
+        rotate(-1deg);
+
+    border-radius: 100%;
+}
+
+
+/* =========================================
+   SMALL LEAF
+========================================= */
+
+.flower-stem::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 7px;
+    height: 4px;
+
+    left: -5px;
+    top: 12px;
+
+    background: #6f9f54;
+
+    border-radius:
+        100% 0 100% 0;
+
+    transform: rotate(-20deg);
+
+}
+
+
+/* =========================================
+   FLOWER HEAD
+========================================= */
+
+.flower-head {
+
+    position: absolute;
+
+    left: 50%;
+    top: 0;
+
+    width: 15px;
+    height: 15px;
+
+    transform:
+        translateX(-50%);
+
+}
+
+
+/* =========================================
+   PETALS
+========================================= */
+
+.petal {
+
+    position: absolute;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: currentColor;
+
+    box-shadow:
+        0 1px 2px rgba(70, 70, 40, 0.12);
+
+}
+
+
+/* TOP */
+
+.petal-1 {
+
+    left: 3.5px;
+    top: -3px;
+
+}
+
+
+/* RIGHT */
+
+.petal-2 {
+
+    right: -3px;
+    top: 3px;
+
+}
+
+
+/* BOTTOM */
+
+.petal-3 {
+
+    left: 3.5px;
+    bottom: -3px;
+
+}
+
+
+/* LEFT */
+
+.petal-4 {
+
+    left: -3px;
+    top: 3px;
+
+}
+
+
+/* TOP-RIGHT */
+
+.petal-5 {
+
+    right: 0;
+    top: -2px;
+
+    transform: rotate(45deg);
+
+}
+
+
+/* =========================================
+   CENTER
+========================================= */
+
+.flower-center {
+
+    position: absolute;
+
+    width: 5px;
+    height: 5px;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background: #d69a43;
+
+    z-index: 2;
+
+    box-shadow:
+        0 1px 2px rgba(80, 60, 30, 0.25);
+
+}
+
+
+/* =========================================
+   FLOWER COLORS
+========================================= */
+
+.yellow {
+
+    color: #f3c95b;
+
+}
+
+.white {
+
+    color: #f7f1d8;
+
+}
+
+.pink {
+
+    color: #e6a0a8;
+
+}
+
+.purple {
+
+    color: #b69ad5;
+
+}
+
+
+/* =========================================
+   GENTLE WIND
+========================================= */
+
+@keyframes flower-breeze {
+
+    0% {
+
+        transform:
+            translate(-50%, -100%)
+            scale(var(--scale))
+            rotate(var(--tilt));
+
+    }
+
+    50% {
+
+        transform:
+            translate(-50%, -100%)
+            scale(var(--scale))
+            rotate(
+                calc(var(--tilt) + 3deg)
+            );
+
+    }
+
+    100% {
+
+        transform:
+            translate(-50%, -100%)
+            scale(var(--scale))
+            rotate(var(--tilt));
+
+    }
+
+}

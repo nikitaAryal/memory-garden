@@ -1,0 +1,156 @@
+.grass-field {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+
+/* ==========================
+   NATURAL GRASS TUFT
+========================== */
+
+.grass-tuft {
+    position: absolute;
+
+    width: 24px;
+    height: 25px;
+
+    transform:
+        translate(-50%, -100%)
+        scale(var(--size))
+        rotate(var(--tilt));
+
+    transform-origin: bottom center;
+
+    opacity: 0.48;
+
+    animation:
+        grass-breeze 5s ease-in-out infinite;
+
+    animation-delay: var(--delay);
+}
+
+
+/* ==========================
+   INDIVIDUAL BLADES
+========================== */
+
+.blade {
+    position: absolute;
+
+    bottom: 0;
+    left: 50%;
+
+    width: 2px;
+    height: 18px;
+
+    background: #568f4d;
+
+    border-radius: 100% 100% 0 0;
+
+    transform-origin: bottom center;
+}
+
+
+/* LEFT */
+
+.blade-1 {
+    transform:
+        translateX(-50%)
+        rotate(-28deg);
+
+    height: 14px;
+}
+
+
+/* CENTER LEFT */
+
+.blade-2 {
+    transform:
+        translateX(-50%)
+        rotate(-10deg);
+
+    height: 20px;
+}
+
+
+/* CENTER RIGHT */
+
+.blade-3 {
+    transform:
+        translateX(-50%)
+        rotate(13deg);
+
+    height: 22px;
+}
+
+
+/* RIGHT */
+
+.blade-4 {
+    transform:
+        translateX(-50%)
+        rotate(29deg);
+
+    height: 15px;
+}
+
+
+/* ==========================
+   SMALL NATURAL VARIATIONS
+========================== */
+
+.grass-tuft:nth-child(3n) {
+    opacity: 0.38;
+}
+
+.grass-tuft:nth-child(5n) {
+    transform:
+        translate(-50%, -100%)
+        scale(0.75)
+        rotate(-3deg);
+}
+
+.grass-tuft:nth-child(7n) {
+    opacity: 0.55;
+}
+
+
+/* ==========================
+   GENTLE WIND
+========================== */
+
+@keyframes grass-breeze {
+
+    0% {
+        transform:
+            translate(-50%, -100%)
+            scale(var(--size))
+            rotate(var(--tilt));
+    }
+
+    50% {
+        transform:
+            translate(-50%, -100%)
+            scale(var(--size))
+            rotate(
+                calc(var(--tilt) + 3deg)
+            );
+    }
+
+    100% {
+        transform:
+            translate(-50%, -100%)
+            scale(var(--size))
+            rotate(var(--tilt));
+    }
+}

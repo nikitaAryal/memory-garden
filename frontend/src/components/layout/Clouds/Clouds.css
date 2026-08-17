@@ -1,0 +1,279 @@
+.cloud-container {
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+
+/* =========================
+   BASE CLOUD
+========================= */
+
+.cloud {
+    position: absolute;
+
+    background: rgba(255, 255, 255, 0.78);
+
+    border-radius: 100px;
+
+    filter: blur(1px);
+
+    box-shadow:
+        0 4px 12px rgba(255, 220, 170, 0.08);
+
+    will-change: transform;
+}
+
+
+/* =========================
+   CLOUD 1
+========================= */
+
+.cloud1 {
+    width: 170px;
+    height: 55px;
+
+    top: 70px;
+    left: -220px;
+
+    opacity: 0.58;
+
+    animation:
+        cloudMove1 95s linear infinite,
+        cloudFloat1 7s ease-in-out infinite;
+}
+
+
+.cloud1::before {
+    content: "";
+
+    position: absolute;
+
+    width: 70px;
+    height: 70px;
+
+    left: 20px;
+    top: -28px;
+
+    background: rgba(255, 255, 255, 0.78);
+
+    border-radius: 50%;
+}
+
+
+.cloud1::after {
+    content: "";
+
+    position: absolute;
+
+    width: 85px;
+    height: 85px;
+
+    right: 18px;
+    top: -38px;
+
+    background: rgba(255, 255, 255, 0.78);
+
+    border-radius: 50%;
+}
+
+
+/* =========================
+   CLOUD 2
+========================= */
+
+.cloud2 {
+    width: 240px;
+    height: 65px;
+
+    top: 145px;
+    left: -350px;
+
+    opacity: 0.42;
+
+    animation:
+        cloudMove2 130s linear infinite,
+        cloudFloat2 9s ease-in-out infinite;
+}
+
+
+.cloud2::before {
+    content: "";
+
+    position: absolute;
+
+    width: 95px;
+    height: 95px;
+
+    left: 25px;
+    top: -42px;
+
+    background: rgba(255, 255, 255, 0.78);
+
+    border-radius: 50%;
+}
+
+
+.cloud2::after {
+    content: "";
+
+    position: absolute;
+
+    width: 110px;
+    height: 110px;
+
+    right: 30px;
+    top: -48px;
+
+    background: rgba(255, 255, 255, 0.78);
+
+    border-radius: 50%;
+}
+
+
+/* =========================
+   CLOUD 3
+========================= */
+
+.cloud3 {
+    width: 150px;
+    height: 45px;
+
+    top: 215px;
+    left: -200px;
+
+    opacity: 0.28;
+
+    animation:
+        cloudMove3 110s linear infinite,
+        cloudFloat3 8s ease-in-out infinite;
+}
+
+
+.cloud3::before {
+    content: "";
+
+    position: absolute;
+
+    width: 55px;
+    height: 55px;
+
+    left: 18px;
+    top: -18px;
+
+    background: rgba(255, 255, 255, 0.78);
+
+    border-radius: 50%;
+}
+
+
+.cloud3::after {
+    content: "";
+
+    position: absolute;
+
+    width: 75px;
+    height: 75px;
+
+    right: 12px;
+    top: -32px;
+
+    background: rgba(255, 255, 255, 0.78);
+
+    border-radius: 50%;
+}
+
+
+/* =========================
+   HORIZONTAL MOVEMENT
+========================= */
+
+@keyframes cloudMove1 {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(
+            calc(100vw + 420px)
+        );
+    }
+}
+
+
+@keyframes cloudMove2 {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(
+            calc(100vw + 650px)
+        );
+    }
+}
+
+
+@keyframes cloudMove3 {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(
+            calc(100vw + 500px)
+        );
+    }
+}
+
+
+/* =========================
+   SOFT FLOATING
+========================= */
+
+@keyframes cloudFloat1 {
+
+    0%,
+    100% {
+        margin-top: 0;
+    }
+
+    50% {
+        margin-top: -6px;
+    }
+}
+
+
+@keyframes cloudFloat2 {
+
+    0%,
+    100% {
+        margin-top: 0;
+    }
+
+    50% {
+        margin-top: 8px;
+    }
+}
+
+
+@keyframes cloudFloat3 {
+
+    0%,
+    100% {
+        margin-top: 0;
+    }
+
+    50% {
+        margin-top: -5px;
+    }
+}

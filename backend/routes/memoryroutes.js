@@ -10,6 +10,7 @@ const {
     getAllMemories,
     getMemoryById,
     updateMemory,
+    updateMemoryPosition,
     deleteMemory
 } = require("../controllers/memoryController");
 
@@ -29,6 +30,12 @@ router.put(
     authenticateToken,
     upload.single("image"),
     updateMemory
+);
+
+router.put(
+    "/:id/position",
+    authenticateToken,
+    updateMemoryPosition
 );
 
 router.delete("/:id", authenticateToken, deleteMemory);

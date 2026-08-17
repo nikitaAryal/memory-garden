@@ -1,0 +1,50 @@
+.grass-blades{
+
+    position:absolute;
+
+    left:0;
+    right:0;
+    bottom:0;
+
+    height:170px;
+
+    background-image:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 4px,
+            rgba(52,115,45,.45) 4px,
+            rgba(52,115,45,.45) 6px
+        );
+
+    mask-image: linear-gradient(
+        to top,
+        black 0%,
+        black 70%,
+        transparent 100%
+    );
+
+    opacity:.65;
+
+    pointer-events:none;
+
+    z-index:5;
+}
+
+.grass-blades{
+
+    animation:grassSway 5s ease-in-out infinite alternate;
+
+}
+
+@keyframes grassSway{
+
+    from{
+        transform:translateX(-3px);
+    }
+
+    to{
+        transform:translateX(3px);
+    }
+
+}

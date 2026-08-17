@@ -1,0 +1,84 @@
+.horizon-sun {
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: 31vh;
+
+    transform: translateX(-50%);
+
+    width: 180px;
+
+    height: 180px;
+
+    pointer-events: none;
+
+    z-index: 1;
+
+}
+
+
+/* =========================================
+   SOFT GLOW
+========================================= */
+
+.sun-glow {
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 180px;
+    height: 180px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 213, 112, .45) 0%,
+            rgba(255, 205, 100, .20) 38%,
+            rgba(255, 205, 100, .06) 65%,
+            transparent 75%
+        );
+
+    filter: blur(5px);
+
+}
+
+
+/* =========================================
+   SUN
+========================================= */
+
+.sun-disc {
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 72px;
+    height: 72px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #fff5c7 0%,
+            #ffe69a 45%,
+            #f8c96b 100%
+        );
+
+    box-shadow:
+        0 0 25px rgba(255, 215, 120, .65),
+        0 0 60px rgba(255, 210, 110, .28);
+
+}

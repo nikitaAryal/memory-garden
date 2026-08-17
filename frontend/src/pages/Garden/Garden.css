@@ -1,0 +1,292 @@
+.garden-container{
+
+    position:relative;
+
+    top:10%;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    text-align:center;
+
+    width:100%;
+
+    height: 100vh;
+
+}
+
+.garden-container h1{
+
+    font-size:3rem;
+
+    color:#2d5336;
+
+}
+
+.garden-container p{
+
+    color:#55785b;
+
+    margin-bottom:40px;
+
+}
+
+.memory-debug{
+
+    background:rgba(255,255,255,0.85);
+
+    padding:25px;
+
+    border-radius:20px;
+
+    max-width:600px;
+
+    margin:auto;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+
+}
+
+.memory-debug h2{
+
+    margin-bottom:20px;
+
+    color:#376240;
+
+}
+
+.memory-item{
+
+    padding:15px;
+
+    margin-bottom:15px;
+
+    border-bottom:1px solid #d9e7d5;
+
+}
+
+.garden-field {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 65vh;
+
+    z-index: 2;
+
+    overflow: visible;
+}
+
+
+/* THE ACTUAL MEADOW */
+
+.garden-field::before {
+    content: "";
+
+    position: absolute;
+
+    left: -8%;
+    right: -8%;
+
+    top: 0;
+    bottom: -5%;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #a5d582 0%,
+            #94cc76 25%,
+            #82c36c 60%,
+            #76b963 100%
+        );
+
+    /*
+        Rounded hill shape
+    */
+    border-radius: 50% 50% 0 0 / 12% 12% 0 0;
+
+    z-index: -1;
+
+    pointer-events: none;
+}
+
+.garden-field::after {
+    content: "";
+
+    position: absolute;
+
+    left: -8%;
+    right: -8%;
+
+    top: 0;
+
+    height: 55px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #a5d582 0%,
+            #94cc76 100%
+        );
+
+    border-radius: 50% 50% 0 0 / 12% 12% 0 0;
+
+    z-index: 3;
+
+    pointer-events: none;
+}
+
+.logout-button {
+
+    position: fixed;
+
+    top: 30px;
+    left: 32px;
+
+    z-index: 100;
+
+    padding: 10px 17px;
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 15px;
+
+    background: rgba(255, 255, 255, 0.38);
+
+    color: #52705a;
+
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(8px);
+
+    box-shadow:
+        0 5px 18px rgba(67, 83, 48, 0.08);
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+/* Hover */
+
+.logout-button:hover {
+
+    transform: translateY(-2px);
+
+    background: rgba(255, 255, 255, 0.72);
+
+    color: #355b3d;
+
+    box-shadow:
+        0 8px 22px rgba(67, 83, 48, 0.14);
+}
+
+
+/* Click */
+
+.logout-button:active {
+
+    transform: translateY(0) scale(0.98);
+
+}
+
+.empty-garden{
+
+    position:absolute;
+
+    left:50%;
+
+    top:45%;
+
+    transform:translate(-50%, -50%);
+
+    text-align:center;
+
+    max-width:420px;
+
+    animation:fadeIn .6s ease;
+
+}
+
+.empty-icon{
+
+    font-size:80px;
+
+    margin-bottom:20px;
+
+}
+
+.empty-garden h2{
+
+    color:#355b3d;
+
+    margin-bottom:15px;
+
+}
+
+.empty-garden p{
+
+    color:#5d7463;
+
+    margin-bottom:30px;
+
+    line-height:1.6;
+
+}
+
+.loading-garden{
+
+    position:absolute;
+
+    left:50%;
+
+    top:45%;
+
+    transform:translate(-50%, -50%);
+
+    text-align:center;
+
+    color:#355b3d;
+
+}
+
+.loading-spinner{
+
+    font-size:70px;
+
+    margin-bottom:20px;
+
+    animation:spinLeaf 2s ease-in-out infinite;
+
+}
+
+@keyframes spinLeaf{
+
+    0%{
+
+        transform:rotate(0deg) scale(1);
+
+    }
+
+    50%{
+
+        transform:rotate(12deg) scale(1.08);
+
+    }
+
+    100%{
+
+        transform:rotate(0deg) scale(1);
+
+    }
+
+}

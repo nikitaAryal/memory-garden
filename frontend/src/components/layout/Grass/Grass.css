@@ -1,0 +1,62 @@
+.grass{
+
+    position:absolute;
+
+    left:0;
+    right:0;
+    bottom:0;
+
+    height:72vh;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #a9d98b 0%,
+            #8ecf72 18%,
+            #73be5c 55%,
+            #5ca84c 100%
+        );
+
+    border-radius:50% 50% 0 0 / 12% 12% 0 0;
+
+    overflow:hidden;
+
+}
+
+.grass::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    opacity:.12;
+
+    background-image:
+
+        radial-gradient(circle,#ffffff 1px,transparent 1px);
+
+    background-size:22px 22px;
+
+}
+
+.grass::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:-120px;
+
+    left:-10%;
+
+    width:120%;
+
+    height:180px;
+
+    background:#8fcf78;
+
+    border-radius:50%;
+
+}

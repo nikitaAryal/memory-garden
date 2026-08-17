@@ -1,0 +1,64 @@
+.auth-card{
+
+    width:420px;
+
+    background:var(--cream);
+
+    border-radius:25px;
+
+    padding:40px;
+
+    box-shadow:0 20px 40px rgba(0,0,0,.15);
+
+    position:relative;
+
+    z-index:10;
+    animation:cardFloat 8s ease-in-out infinite;
+
+}
+
+.auth-card h1{
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+    color:var(--text-dark);
+
+}
+
+.auth-card h2{
+
+    text-align:center;
+
+    margin-bottom:35px;
+
+    color:var(--text);
+
+    font-size:2rem;
+
+    font-weight:700;
+
+}
+
+@keyframes cardFloat{
+
+    0%{
+
+        transform:translateY(0px);
+
+    }
+
+    50%{
+
+        transform:translateY(-6px);
+
+    }
+
+    100%{
+
+        transform:translateY(0px);
+
+    }
+
+}

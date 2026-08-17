@@ -1,0 +1,13 @@
+.vine-frame{
+
+    position:absolute;
+
+    inset:0;
+
+    border:8px solid rgba(90,150,90,.15);
+
+    border-radius:25px;
+
+    pointer-events:none;
+
+}

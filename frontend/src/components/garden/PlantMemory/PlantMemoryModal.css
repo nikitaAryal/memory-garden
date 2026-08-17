@@ -1,0 +1,877 @@
+/* =========================================
+   OVERLAY
+========================================= */
+
+.modal-overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        rgba(38, 61, 39, 0.38);
+
+    backdrop-filter: blur(5px);
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 25px;
+
+    z-index: 1000;
+
+    animation: overlayFade .25s ease;
+
+}
+
+
+/* =========================================
+   MODAL
+========================================= */
+
+.plant-modal {
+
+    width: 520px;
+
+    max-width: 94vw;
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    background:
+        #f7f8df;
+
+    border:
+        1px solid rgba(255,255,255,.7);
+
+    border-radius: 28px;
+
+    padding: 34px;
+
+    position: relative;
+
+    box-shadow:
+        0 25px 70px rgba(38, 61, 39, .28);
+
+    animation:
+        modalGrow .35s cubic-bezier(.2,.8,.2,1);
+
+}
+
+
+/* =========================================
+   CLOSE
+========================================= */
+
+.modal-close {
+
+    position: absolute;
+
+    top: 17px;
+
+    right: 19px;
+
+    width: 36px;
+    height: 36px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background:
+        rgba(89, 125, 79, .12);
+
+    color:
+        #416548;
+
+    font-size: 25px;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        transform .25s ease,
+        background .25s ease;
+
+}
+
+
+.modal-close:hover {
+
+    transform:
+        rotate(90deg);
+
+    background:
+        rgba(89, 125, 79, .22);
+
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.modal-header {
+
+    text-align: center;
+
+    margin-bottom: 28px;
+
+}
+
+
+.modal-leaf {
+
+    font-size: 34px;
+
+    margin-bottom: 4px;
+
+    animation:
+        littleSway 3s ease-in-out infinite;
+
+}
+
+
+.modal-header h2 {
+
+    margin: 0;
+
+    color:
+        #355b3d;
+
+    font-family:
+        Georgia, serif;
+
+    font-size: 28px;
+
+}
+
+
+.modal-header p {
+
+    margin:
+        8px 20px 0;
+
+    color:
+        #71806b;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+}
+
+
+/* =========================================
+   FORM
+========================================= */
+
+.memory-form {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+
+}
+
+
+.form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+}
+
+
+.form-group label {
+
+    color:
+        #4d6d4e;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    letter-spacing: .2px;
+
+}
+
+
+.form-row {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 14px;
+
+}
+
+
+/* =========================================
+   ALL INPUTS
+========================================= */
+
+/*
+   This catches the inputs coming from
+   GardenInput as well.
+*/
+
+.plant-modal input[type="text"],
+.plant-modal input[type="date"] {
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding:
+        13px 15px;
+
+    border:
+        1px solid #b8cda7;
+
+    border-radius:
+        13px;
+
+    background:
+        #dfeccf;
+
+    color:
+        #355b3d;
+
+    font-family:
+        inherit;
+
+    font-size:
+        14px;
+
+    outline: none;
+
+    transition:
+        border .2s ease,
+        box-shadow .2s ease,
+        background .2s ease;
+
+}
+
+
+.plant-modal input::placeholder {
+
+    color:
+        #82947b;
+
+}
+
+
+.plant-modal input:focus {
+
+    background:
+        #e7f1d9;
+
+    border-color:
+        #759c67;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(117,156,103,.14);
+
+}
+
+
+/* =========================================
+   DATE ICON
+========================================= */
+
+.plant-modal input[type="date"] {
+
+    color-scheme: light;
+
+}
+
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.memory-story {
+
+    width: 100%;
+
+    min-height: 115px;
+
+    box-sizing: border-box;
+
+    resize: vertical;
+
+    padding:
+        14px 15px;
+
+    border:
+        1px solid #b8cda7;
+
+    border-radius:
+        14px;
+
+    background:
+        #dfeccf;
+
+    color:
+        #355b3d;
+
+    font-family:
+        inherit;
+
+    font-size:
+        14px;
+
+    line-height:
+        1.6;
+
+    outline: none;
+
+    transition:
+        border .2s ease,
+        box-shadow .2s ease,
+        background .2s ease;
+
+}
+
+
+.memory-story::placeholder {
+
+    color:
+        #82947b;
+
+}
+
+
+.memory-story:focus {
+
+    background:
+        #e7f1d9;
+
+    border-color:
+        #759c67;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(117,156,103,.14);
+
+}
+
+
+/* =========================================
+   PLANT OPTIONS
+========================================= */
+
+.plant-options {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 10px;
+
+}
+
+
+.plant-option {
+
+    min-height: 145px;
+
+    padding: 12px 8px;
+
+    border:
+        1px solid #c2d4b3;
+
+    border-radius: 17px;
+
+    background:
+        #e3edd5;
+
+    color:
+        #456447;
+
+    cursor: pointer;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 4px;
+
+    transition:
+        transform .2s ease,
+        background .2s ease,
+        border .2s ease,
+        box-shadow .2s ease;
+
+}
+
+
+.plant-option:hover {
+
+    transform:
+        translateY(-3px);
+
+    background:
+        #edf4e2;
+
+    box-shadow:
+        0 7px 18px
+        rgba(63,92,55,.12);
+
+}
+
+
+.plant-option.selected {
+
+    background:
+        #cfe2bc;
+
+    border:
+        2px solid #6d965e;
+
+    box-shadow:
+        0 7px 20px
+        rgba(63,92,55,.15);
+
+    transform:
+        translateY(-2px);
+
+}
+
+
+.plant-option img {
+
+    height: 60px;
+
+    width: auto;
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(
+            0 4px 5px
+            rgba(50,70,40,.16)
+        );
+
+}
+
+
+.plant-option:nth-child(2) img {
+
+    height: 70px;
+
+}
+
+
+.plant-option span {
+
+    font-size:
+        13px;
+
+    font-weight:
+        700;
+
+}
+
+
+.plant-option small {
+
+    font-size:
+        10px;
+
+    color:
+        #75846e;
+
+    text-align:
+        center;
+
+    line-height:
+        1.25;
+
+}
+
+
+/* =========================================
+   IMAGE UPLOAD
+========================================= */
+
+.image-upload {
+
+    min-height: 105px;
+
+    border:
+        1.5px dashed #9db88d;
+
+    border-radius:
+        16px;
+
+    background:
+        #e3edd5;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 4px;
+
+    cursor: pointer;
+
+    color:
+        #5f795a;
+
+    transition:
+        background .2s ease,
+        border .2s ease;
+
+    overflow: hidden;
+
+}
+
+
+.image-upload:hover {
+
+    background:
+        #edf4e2;
+
+    border-color:
+        #739763;
+
+}
+
+
+.image-upload input {
+
+    display: none;
+
+}
+
+
+.upload-icon {
+
+    font-size:
+        25px;
+
+}
+
+
+.image-upload small {
+
+    font-size:
+        10px;
+
+    color:
+        #899985;
+
+}
+
+
+.image-preview {
+
+    width: 100%;
+
+    height: 150px;
+
+    object-fit: cover;
+
+}
+
+
+/* =========================================
+   ACTIONS
+========================================= */
+
+.modal-actions {
+
+    display: flex;
+
+    justify-content:
+        flex-end;
+
+    align-items:
+        center;
+
+    gap: 12px;
+
+    margin-top: 5px;
+
+}
+
+
+.cancel-button {
+
+    border: none;
+
+    background: transparent;
+
+    color:
+        #657665;
+
+    padding:
+        12px 15px;
+
+    font-family:
+        inherit;
+
+    cursor: pointer;
+
+    transition:
+        color .2s ease;
+
+}
+
+
+.cancel-button:hover {
+
+    color:
+        #355b3d;
+
+}
+
+
+/* =========================================
+   MAIN PLANT BUTTON
+========================================= */
+
+.plant-submit {
+
+    border: none;
+
+    border-radius:
+        14px;
+
+    padding:
+        13px 23px;
+
+    background:
+        #527d50;
+
+    color:
+        white;
+
+    font-family:
+        Georgia, serif;
+
+    font-size:
+        14px;
+
+    font-weight:
+        600;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 7px 18px
+        rgba(55,91,55,.20);
+
+    transition:
+        transform .2s ease,
+        background .2s ease,
+        box-shadow .2s ease;
+
+}
+
+
+.plant-submit:hover {
+
+    transform:
+        translateY(-2px);
+
+    background:
+        #416d43;
+
+    box-shadow:
+        0 10px 22px
+        rgba(55,91,55,.26);
+
+}
+
+
+.plant-submit:active {
+
+    transform:
+        translateY(0)
+        scale(.98);
+
+}
+
+
+.plant-submit:disabled {
+
+    opacity:
+        .65;
+
+    cursor:
+        wait;
+
+}
+
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes overlayFade {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+@keyframes modalGrow {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(20px)
+            scale(.96);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+}
+
+
+@keyframes littleSway {
+
+    0% {
+        transform: rotate(-3deg);
+    }
+
+    50% {
+        transform: rotate(3deg);
+    }
+
+    100% {
+        transform: rotate(-3deg);
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .plant-modal {
+
+        padding:
+            25px 20px;
+
+        border-radius:
+            22px;
+
+    }
+
+
+    .form-row {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .plant-options {
+
+        grid-template-columns:
+            1fr 1fr 1fr;
+
+        gap: 6px;
+
+    }
+
+
+    .plant-option {
+
+        min-height:
+            125px;
+
+    }
+
+
+    .plant-option img {
+
+        height:
+            48px;
+
+    }
+
+
+    .plant-option:nth-child(2) img {
+
+        height:
+            55px;
+
+    }
+
+
+    .plant-option small {
+
+        display:
+            none;
+
+    }
+
+
+    .modal-actions {
+
+        flex-direction:
+            column-reverse;
+
+        align-items:
+            stretch;
+
+    }
+
+
+    .plant-submit,
+    .cancel-button {
+
+        width:
+            100%;
+
+    }
+
+}

@@ -1,0 +1,29 @@
+.auth-link{
+
+    margin-top:25px;
+
+    text-align:center;
+
+    font-size:.95rem;
+
+    color:#5E6D5C;
+
+}
+
+.auth-link a{
+
+    color:#4E8C58;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.auth-link a:hover{
+
+    color:#2F6B3D;
+
+}

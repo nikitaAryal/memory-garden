@@ -1,0 +1,298 @@
+.memory-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+
+    background: rgba(35, 55, 38, 0.35);
+
+    backdrop-filter: blur(5px);
+
+    overflow-y: auto;
+
+    z-index: 999;
+}
+
+
+/* =========================
+   MEMORY CARD
+========================= */
+
+.memory-details {
+    position: relative;
+
+    width: 500px;
+    max-width: 90vw;
+    max-height: 85vh;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    padding: 38px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #fffdf6,
+            #f7f1df
+        );
+
+    border-radius: 24px;
+
+    border: 1px solid rgba(92, 120, 82, 0.15);
+
+    box-shadow:
+        0 25px 60px rgba(35, 60, 40, 0.25),
+        0 5px 15px rgba(0, 0, 0, 0.08);
+
+    animation: memoryOpen 0.4s cubic-bezier(.2,.8,.2,1);
+}
+
+
+/* little paper texture / glow */
+
+.memory-details::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: inherit;
+
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(255, 220, 140, 0.18),
+            transparent 35%
+        );
+
+    pointer-events: none;
+}
+
+
+/* =========================
+   CLOSE BUTTON
+========================= */
+
+.close-btn {
+    position: absolute;
+
+    top: 16px;
+    right: 18px;
+
+    width: 38px;
+    height: 38px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #edf6e8;
+
+    color: #355b3d;
+
+    font-size: 21px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease;
+}
+
+.close-btn:hover {
+    transform: rotate(90deg);
+
+    background: #d6ead2;
+}
+
+
+/* =========================
+   TITLE
+========================= */
+
+.memory-details h2 {
+    position: relative;
+
+    margin: 5px 45px 8px 0;
+
+    color: #355b3d;
+
+    font-family: Georgia, serif;
+
+    font-size: 28px;
+
+    line-height: 1.25;
+}
+
+
+/* =========================
+   IMAGE
+========================= */
+
+.memory-image {
+    display: block;
+
+    width: 100%;
+
+    max-height: 300px;
+
+    object-fit: cover;
+
+    margin: 22px 0;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 10px 25px rgba(50, 75, 50, 0.15);
+}
+
+
+/* =========================
+   META INFORMATION
+========================= */
+
+.memory-date,
+.memory-location {
+    margin: 8px 0;
+
+    color: #607462;
+
+    font-size: 14px;
+
+    font-weight: 500;
+}
+
+
+/* =========================
+   DESCRIPTION
+========================= */
+
+.memory-description {
+    margin-top: 22px;
+
+    padding: 18px;
+
+    background: rgba(237, 246, 232, 0.55);
+
+    border-radius: 15px;
+
+    color: #4d5f50;
+
+    line-height: 1.75;
+
+    font-size: 15px;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.edit-btn,
+.delete-btn {
+    width: 100%;
+
+    padding: 12px 18px;
+
+    margin-top: 12px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+
+.edit-btn {
+    background: #dcebd5;
+
+    color: #355b3d;
+}
+
+.edit-btn:hover {
+    background: #cce1c5;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 6px 14px rgba(55, 91, 61, 0.12);
+}
+
+
+.delete-btn {
+    background: #f3dddd;
+
+    color: #a43d3d;
+}
+
+.delete-btn:hover {
+    background: #ebcaca;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes memoryOpen {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translateY(20px)
+            scale(0.94);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .memory-overlay {
+        padding: 18px;
+    }
+
+    .memory-details {
+        padding: 28px 22px;
+
+        max-height: 90vh;
+    }
+
+    .memory-details h2 {
+        font-size: 24px;
+    }
+
+    .memory-image {
+        max-height: 220px;
+    }
+}

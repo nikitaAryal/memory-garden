@@ -212,8 +212,8 @@ const updateMemory = (req, res) => {
                 location || null,
                 imageToSave,
                 plant_type || "flower",
-                x_position || 0,
-                y_position || 0,
+                x_position ?? 0,
+                y_position ?? 0,
                 memory_id,
                 user_id
             ],
@@ -250,6 +250,46 @@ const updateMemory = (req, res) => {
         );
 
     });
+
+};
+
+const updateMemoryPosition = (req, res) => {
+
+    const user_id = req.user.id;
+    const memory_id = req.params.id;
+
+    const { x_position, y_position } = req.body;
+
+    const query = `
+        UPDATE memories
+        SET
+            x_position = ?,
+            y_position = ?
+        WHERE id = ? AND user_id = ?
+    `;
+
+    db.query(
+        query,
+        [
+            x_position,
+            y_position,
+            memory_id,
+            user_id
+        ],
+        (err) => {
+
+            if (err) {
+                return res.status(500).json({
+                    message: "Failed to move memory."
+                });
+            }
+
+            res.json({
+                message: "Position updated."
+            });
+
+        }
+    );
 
 };
 
@@ -290,5 +330,6 @@ module.exports = {
     getAllMemories, 
     getMemoryById,
     updateMemory,
+    updateMemoryPosition,
     deleteMemory
 };

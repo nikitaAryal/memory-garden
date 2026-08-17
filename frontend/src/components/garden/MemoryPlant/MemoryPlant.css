@@ -1,0 +1,469 @@
+.memory-plant {
+    position: absolute;
+
+    transform:
+        translate(-50%, -75%);
+
+    cursor: grab;
+
+    text-align: center;
+
+    user-select: none;
+
+    z-index: 5;
+
+    animation:
+        bloom 0.7s ease-out;
+
+    transition:
+        transform 0.35s ease,
+        filter 0.35s ease;
+}
+
+
+/* =========================
+   CLICK / DRAG
+========================= */
+
+.memory-plant:active {
+    cursor: grabbing;
+}
+
+
+/* =========================
+   HOVER
+========================= */
+
+.memory-plant:hover {
+    filter:
+        drop-shadow(
+            0 8px 12px
+            rgba(60, 90, 55, 0.12)
+        );
+}
+
+
+/* =========================
+   PLANT
+========================= */
+
+.plant-icon {
+
+    position: relative;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: flex-end;
+
+    transform-origin:
+        bottom center;
+
+    animation:
+        plant-sway 5s ease-in-out infinite;
+
+    transition:
+        transform 0.6s ease;
+}
+
+
+/* Slightly more movement on hover */
+
+.memory-plant:hover .plant-icon {
+
+    animation:
+        plant-sway-hover 2.8s ease-in-out infinite;
+    transform:
+        translateY(-5px)
+}
+
+
+/* =========================
+   IMAGE
+========================= */
+
+.plant-icon img {
+
+    height: auto;
+
+    pointer-events: none;
+
+    user-select: none;
+
+    display: block;
+
+    filter:
+        drop-shadow(
+            0 6px 8px
+            rgba(0, 0, 0, 0.18)
+        );
+
+    transition:
+        filter 0.35s ease;
+}
+
+
+.memory-plant:hover .plant-icon img {
+
+    filter:
+        drop-shadow(
+            0 8px 10px
+            rgba(0, 0, 0, 0.20)
+        );
+}
+
+
+/* =========================
+   GROUND GLOW
+========================= */
+
+.plant-glow {
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 2px;
+
+    width: 35px;
+    height: 10px;
+
+    transform:
+        translateX(-50%);
+
+    border-radius: 50%;
+
+    background:
+        rgba(82, 125, 65, 0.18);
+
+    filter: blur(5px);
+
+    opacity: 0.45;
+
+    transition:
+        width 0.35s ease,
+        opacity 0.35s ease;
+
+    z-index: -1;
+}
+
+
+.memory-plant:hover .plant-glow {
+
+    width: 48px;
+
+    opacity: 0.7;
+}
+
+
+/* =========================
+   TITLE
+========================= */
+
+.memory-plant > p {
+
+    margin-top: 6px;
+
+    font-size: 14px;
+
+    color: #355b3d;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    text-shadow:
+        0 1px 3px
+        rgba(255, 255, 255, 0.8);
+
+    transition:
+        opacity 0.25s ease;
+}
+
+
+/* =========================
+   MEMORY PREVIEW
+========================= */
+
+.memory-preview {
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: calc(100% + 8px);
+
+    transform:
+        translateX(-50%)
+        translateY(8px)
+        scale(0.95);
+
+    min-width: 150px;
+
+    padding: 10px 14px;
+
+    border-radius: 14px;
+
+    background:
+        rgba(255, 255, 255, 0.78);
+
+    backdrop-filter:
+        blur(10px);
+
+    -webkit-backdrop-filter:
+        blur(10px);
+
+    box-shadow:
+        0 8px 25px
+        rgba(50, 80, 55, 0.14);
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.6);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+
+    z-index: 20;
+}
+
+
+/* little point underneath */
+
+.memory-preview::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: -5px;
+
+    width: 10px;
+    height: 10px;
+
+    background:
+        rgba(255, 255, 255, 0.78);
+
+    transform:
+        translateX(-50%)
+        rotate(45deg);
+
+    border-radius: 2px;
+}
+
+
+/* title */
+
+.memory-preview strong {
+
+    display: block;
+
+    color: #355b3d;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+
+/* date */
+
+.memory-preview span {
+
+    display: block;
+
+    margin-top: 3px;
+
+    color: #718773;
+
+    font-size: 11px;
+}
+
+
+/* SHOW PREVIEW */
+
+.memory-plant:hover .memory-preview {
+
+    opacity: 1;
+
+    transform:
+        translateX(-50%)
+        translateY(0)
+        scale(1);
+}
+
+
+/* =========================
+   NORMAL SWAY
+========================= */
+
+@keyframes plant-sway {
+
+    0%,
+    100% {
+
+        transform:
+            rotate(-2deg);
+    }
+
+    50% {
+
+        transform:
+            rotate(2deg);
+    }
+}
+
+
+/* =========================
+   HOVER SWAY
+========================= */
+
+@keyframes plant-sway-hover {
+
+    0%,
+    100% {
+
+        transform:
+            rotate(-2deg);
+    }
+
+    50% {
+
+        transform:
+            rotate(2.5deg);
+    }
+}
+
+
+/* =========================
+   BLOOM
+========================= */
+
+@keyframes bloom {
+
+    0% {
+
+        opacity: 0;
+
+        transform:
+            translate(-50%, -75%)
+            scale(0.2)
+            rotate(-12deg);
+    }
+
+    35% {
+
+        opacity: 1;
+
+        transform:
+            translate(-50%, -80%)
+            scale(0.7);
+    }
+
+    70% {
+
+        transform:
+            translate(-50%, -78%)
+            scale(1.05);
+    }
+
+    100% {
+
+        transform:
+            translate(-50%, -75%)
+            scale(1);
+    }
+}
+
+/* =========================
+   MEMORY GROWTH STAGES
+========================= */
+
+.memory-plant .plant-icon {
+    transition:
+        transform 0.7s ease,
+        filter 0.7s ease;
+}
+
+
+/* -------------------------
+   NEW MEMORY
+------------------------- */
+
+.memory-plant.growth-new .plant-icon {
+    transform: scale(0.72);
+
+}
+
+
+/* -------------------------
+   GROWING MEMORY
+------------------------- */
+
+.memory-plant.growth-growing .plant-icon {
+    transform: scale(0.86);
+
+}
+
+
+/* -------------------------
+   BLOOMING MEMORY
+------------------------- */
+
+.memory-plant.growth-blooming .plant-icon {
+    transform: scale(1);
+
+    filter:
+        saturate(1.05)
+        brightness(1.03);
+}
+
+
+/* -------------------------
+   MATURE MEMORY
+------------------------- */
+
+.memory-plant.growth-mature .plant-icon {
+    transform: scale(1.08);
+
+    filter:
+        saturate(1.1)
+        brightness(1.04)
+        drop-shadow(
+            0 7px 9px rgba(0,0,0,.18)
+        );
+}
+
+.memory-plant.growth-mature .plant-icon::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 8px;
+
+    width: 45px;
+    height: 18px;
+
+    transform: translateX(-50%);
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 224, 130, 0.16);
+
+    filter: blur(8px);
+
+    pointer-events: none;
+}
+

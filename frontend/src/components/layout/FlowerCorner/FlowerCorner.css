@@ -1,0 +1,57 @@
+.flower-corner{
+
+    position:absolute;
+
+    width:130px;
+
+    user-select:none;
+
+    pointer-events:none;
+
+    animation:flowerFloat 7s ease-in-out infinite;
+
+    z-index:20;
+
+}
+
+.top-left{
+
+    top:-45px;
+
+    left:-45px;
+
+    transform:rotate(-20deg);
+
+}
+
+.bottom-right{
+
+    bottom:-45px;
+
+    right:-45px;
+
+    transform:rotate(25deg);
+
+}
+
+@keyframes flowerFloat{
+
+    0%{
+
+        translate:0 0;
+
+    }
+
+    50%{
+
+        translate:0 -6px;
+
+    }
+
+    100%{
+
+        translate:0 0;
+
+    }
+
+}

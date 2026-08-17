@@ -1,0 +1,73 @@
+.garden-input {
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 13px 15px;
+
+    margin-bottom: 0;
+
+    border-radius: 13px;
+
+    border: 1px solid #b8cda7;
+
+    background: #dfeccf;
+
+    color: #355b3d;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+
+/* Placeholder */
+
+.garden-input::placeholder {
+
+    color: #82947b;
+
+}
+
+
+/* When clicked */
+
+.garden-input:focus {
+
+    background: #e7f1d9;
+
+    border-color: #759c67;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(117, 156, 103, .14);
+
+}
+
+
+/* Date input */
+
+.garden-input[type="date"] {
+
+    color: #355b3d;
+
+}
+
+
+/* Date icon */
+
+.garden-input[type="date"]::-webkit-calendar-picker-indicator {
+
+    opacity: .65;
+
+    cursor: pointer;
+
+}
