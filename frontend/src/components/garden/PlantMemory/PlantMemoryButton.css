@@ -55,3 +55,47 @@
     transform: translateY(-1px) scale(0.98);
 
 }
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+
+    .plant-memory-button {
+        top: 14px;
+        right: 14px;
+
+        padding: 9px 14px;
+
+        border-radius: 14px;
+
+        font-size: 12px;
+
+        white-space: nowrap;
+
+        box-shadow:
+            0 6px 18px rgba(67, 83, 48, 0.14);
+    }
+
+}
+
+
+/* =========================
+   SMALL PHONES
+========================= */
+
+@media (max-width: 480px) {
+
+    .plant-memory-button {
+        top: 14px;
+        right: 12px;
+
+        padding: 8px 12px;
+
+        font-size: 11px;
+
+        border-radius: 13px;
+    }
+
+}

@@ -467,3 +467,79 @@
     pointer-events: none;
 }
 
+/* =========================
+   MOBILE RESPONSIVE PLANTS
+========================= */
+
+@media (max-width: 768px) {
+
+    .memory-plant {
+        max-width: 110px;
+    }
+
+    .plant-icon img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .memory-plant > p {
+        font-size: 11px;
+        max-width: 100px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .memory-preview {
+        min-width: 120px;
+        max-width: 160px;
+        padding: 8px 10px;
+    }
+
+    .memory-preview strong {
+        font-size: 12px;
+    }
+
+    .memory-preview span {
+        font-size: 10px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .memory-plant {
+        max-width: 85px;
+    }
+
+    .plant-icon img {
+        max-width: 100%;
+    }
+
+    .memory-plant > p {
+        font-size: 10px;
+        max-width: 80px;
+    }
+
+    .memory-preview {
+        min-width: 110px;
+        max-width: 140px;
+        padding: 7px 9px;
+    }
+
+    .memory-preview strong {
+        font-size: 11px;
+    }
+
+    .memory-preview span {
+        font-size: 9px;
+    }
+
+    /*
+       Hover doesn't really exist on phones,
+       so don't depend on the preview appearing
+       through hover.
+    */
+    .memory-plant:hover .memory-preview {
+        opacity: 0;
+    }
+}
